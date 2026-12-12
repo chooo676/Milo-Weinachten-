@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frohe Weihnachten, Bruder! 🎄</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ color:#fff8e9;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+ background:
+ radial-gradient(ellipse at 50% 0%,#254b50,transparent 55%),
+ linear-gradient(160deg,#071d25,#102c35,#192b35);
+}
+
+/* ANIMIERTER HINTERGRUND */
+
+#snow,#hearts,#stars{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
+}
+
+.snowflake{
+ position:absolute;
+ top:-30px;
+ color:white;
+ text-shadow:0 0 10px #d9faff;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{
+ 0%{transform:translateY(-5vh) rotate(0deg);opacity:0}
+ 10%{opacity:.9}
+ 90%{opacity:.8}
+ 100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+.heart{
+ position:absolute;
+ bottom:-30px;
+ color:#e9a6a6;
+ animation:floatHeart linear infinite;
+ opacity:.55;
+}
+
+@keyframes floatHeart{
+ 0%{transform:translateY(0) scale(.7);opacity:0}
+ 20%{opacity:.6}
+ 100%{transform:translateY(-110vh) translateX(40px) scale(1.3);opacity:0}
+}
+
+.star{
+ position:absolute;
+ color:#fff2b5;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+ from{opacity:.15;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.4)}
+}
+
+/* LICHTERKETTE */
+
+.lights{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:55px;
+ display:flex;
+ justify-content:space-around;
+ z-index:5;
+ pointer-events:none;
+ border-top:3px solid #293d37;
+}
+
+.bulb{
+ width:13px;
+ height:19px;
+ border-radius:50%;
+ margin-top:5px;
+ background:#ffdf8a;
+ box-shadow:0 0 12px #ffdf8a,0 0 28px #ffdf8a;
+ animation:blink 1.5s infinite alternate;
+}
+
+.bulb:nth-child(2n){background:#e87878;box-shadow:0 0 15px #e87878;animation-delay:.5s}
+.bulb:nth-child(3n){background:#8ad6b0;box-shadow:0 0 15px #8ad6b0;animation-delay:1s}
+
+@keyframes blink{
+ from{opacity:.4;filter:brightness(.7)}
+ to{opacity:1;filter:brightness(1.5)}
+}
+
+/* SEITENINHALT */
+
+.content{position:relative;z-index:1}
+
+header{
+ min-height:95vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:90px 20px;
+}
+
+.hero{max-width:850px}
+
+.eyebrow{
+ color:#e8c98d;
+ letter-spacing:5px;
+ text-transform:uppercase;
+ font:11px Arial,sans-serif;
+}
+
+h1{
+ font-size:clamp(3.5rem,10vw,7rem);
+ line-height:1;
+ margin:30px 0;
+ text-shadow:0 0 35px #e8c98d55;
+}
+
+h1 span{
+ display:block;
+ color:#e8c98d;
+ font-style:italic;
+}
+
+.hero p{
+ color:#d5e5e2;
+ font-size:18px;
+ line-height:1.8;
+ max-width:620px;
+ margin:25px auto;
+}
+
+.button{
+ display:inline-block;
+ padding:15px 28px;
+ border:1px solid #e8c98d;
+ border-radius:30px;
+ color:#f9e4b7;
+ text-decoration:none;
+ letter-spacing:2px;
+ font:12px Arial,sans-serif;
+ transition:.3s;
+}
+
+.button:hover{
+ background:#e8c98d;
+ color:#142a30;
+ transform:translateY(-4px);
+}
+
+/* WEIHNACHTSDEKO */
+
+.decoration{
+ text-align:center;
+ font-size:30px;
+ letter-spacing:15px;
+ margin:20px 0;
+ animation:sway 4s ease-in-out infinite;
+}
+
+@keyframes sway{
+ 0%,100%{transform:rotate(-2deg)}
+ 50%{transform:rotate(2deg)}
+}
+
+/* BRIEF */
+
+main{padding:0 18px 80px}
+
+.letter{
+ max-width:820px;
+ margin:-30px auto 90px;
+ padding:clamp(28px,6vw,65px);
+ background:linear-gradient(145deg,#fff8e9,#efe1c9);
+ color:#293a3b;
+ border-radius:8px;
+ box-shadow:0 25px 90px #0008;
+ position:relative;
+}
+
+.letter:before{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:1px solid #b89a6b;
+ pointer-events:none;
+}
+
+.letter-label{
+ text-align:center;
+ color:#a17c49;
+ letter-spacing:4px;
+ font:11px Arial,sans-serif;
+ text-transform:uppercase;
+}
+
+.letter h2{
+ text-align:center;
+ font-size:clamp(2rem,6vw,3.5rem);
+ font-weight:normal;
+ color:#24464a;
+ margin:25px 0 35px;
+}
+
+.letter p{
+ font-size:clamp(15px,2vw,18px);
+ line-height:1.95;
+ margin-bottom:22px;
+}
+
+.letter .hello{
+ font-weight:bold;
+}
+
+.letter .sign{
+ color:#a16c43;
+ font-style:italic;
+ font-size:22px;
+ margin-top:35px;
+}
+
+.divider{
+ text-align:center;
+ color:#b38b51;
+ font-size:26px;
+ margin:30px 0;
+}
+
+/* FOTO */
+
+.photo{
+ max-width:900px;
+ margin:auto;
+ padding:10px;
+ text-align:center;
+}
+
+.photo h2{
+ font-size:clamp(2rem,6vw,3.5rem);
+ color:#f2d9a7;
+ font-weight:normal;
+}
+
+.photo p{
+ color:#c8d8d5;
+ line-height:1.8;
+}
+
+.frame{
+ background:#fff8e9;
+ padding:13px;
+ border-radius:5px;
+ box-shadow:0 20px 70px #0008;
+ transform:rotate(-1deg);
+ transition:.4s;
+}
+
+.frame:hover{transform:rotate(0) scale(1.015)}
+
+.frame img{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:700px;
+ object-fit:contain;
+}
+
+.caption{
+ margin:25px auto;
+ font-style:italic;
+ font-size:17px;
+}
+
+/* ABSCHLUSS */
+
+footer{
+ text-align:center;
+ padding:100px 20px;
+}
+
+footer h2{
+ font-size:clamp(2.5rem,8vw,5.5rem);
+ color:#e8c98d;
+ font-style:italic;
+ text-shadow:0 0 30px #e8c98d66;
+}
+
+footer p{
+ color:#d5e5e2;
+ letter-spacing:2px;
+}
+
+@media(max-width:600px){
+ header{min-height:85vh}
+ .letter{margin-top:-15px}
+ .bulb{width:9px;height:14px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation:none!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATIONEN -->
+<div id="snow"></div>
+<div id="hearts"></div>
+<div id="stars"></div>
+
+<!-- WEIHNACHTSLICHTER -->
+<div class="lights" id="lights"></div>
+
+<div class="content">
+
+<header>
+ <div class="hero">
+
+  <div class="eyebrow">
+   Weihnachten · Für meinen Bruder
+  </div>
+
+  <div class="decoration">🎄 ✨ 🎄</div>
+
+  <h1>
+   Frohe Weihnachten
+   <span>Bruder ❤️</span>
+  </h1>
+
+  <p>
+   Ein paar persönliche Worte für jemanden,
+   der schon ziemlich lange zu meinem Leben gehört.
+   Auch wenn wir uns manchmal auf die Nerven gehen.
+  </p>
+
+  <a href="#brief" class="button">
+   DEIN BRIEF ↓
+  </a>
+
+ </div>
+</header>
+
+<main>
+
+<article class="letter" id="brief">
+
+ <div class="letter-label">
+  Ein Brief von Herzen
+ </div>
+
+ <h2>Hey Bruder,</h2>
+
+ <p class="hello">
+  frohe Weihnachten! ❤️
+ </p>
+
+ <p>
+  Ich wollte dir einfach mal ein paar Worte schreiben,
+  weil man im Alltag viel zu selten sagt, was einem
+  eigentlich wichtig ist. Wir verstehen uns ziemlich gut,
+  können zusammen lachen und wissen meistens, wie der
+  andere tickt. Klar gibt es auch Momente, in denen wir
+  uns nerven oder nicht derselben Meinung sind –
+  gehört irgendwie dazu.
+ </p>
+
+ <p>
+  Trotzdem bin ich froh, dich als Bruder zu haben.
+  Es ist gut zu wissen, dass da jemand ist, mit dem
+  man Erinnerungen teilt, Quatsch machen kann und bei
+  dem nicht immer alles groß erklärt werden muss.
+  Auch wenn ich es vielleicht nicht ständig sage:
+  Ich schätze das wirklich.
+ </p>
+
+ <p>
+  Du bist inzwischen 17 und gehst deinen eigenen Weg.
+  Ich wünsche dir, dass du dabei viele gute Erfahrungen
+  machst, coole Dinge erlebst und Menschen um dich hast,
+  auf die du dich verlassen kannst. Bleib so, wie du bist –
+  mit deinem eigenen Kopf und deinem eigenen Humor.
+ </p>
+
+ <p>
+  Für das neue Jahr wünsche ich dir vor allem Gesundheit,
+  Glück, gute Erlebnisse und dass einiges von dem klappt,
+  was du dir vornimmst. Und egal, ob wir gerade viel reden
+  oder jeder sein eigenes Ding macht: Du kannst auf mich zählen.
+ </p>
+
+ <p>
+  Danke für die gemeinsamen Momente, die Insider und dafür,
+  dass du mein Bruder bist. Auf noch viele weitere Erinnerungen –
+  und möglichst wenig unnötigen Streit. ;)
+ </p>
+
+ <div class="divider">❄ ✦ ❄</div>
+
+ <p class="sign">
+  Hab dich lieb. Dein Jean. ❤️
+ </p>
+
+</article>
+
+<section class="photo">
+
+ <div class="eyebrow">
+  Unsere Erinnerungen
+ </div>
+
+ <h2>Ein Moment für immer</h2>
+
+ <p>
+  Weil die gemeinsamen Momente einfach dazugehören.
+ </p>
+
+ <div class="frame">
+
+  <!-- DEIN FOTO HIER EINFÜGEN -->
+  <!-- Bilddatei bruder-foto.jpg nennen -->
+
+  <img
+   src="bruder-foto.jpg"
+   alt="Ein gemeinsames Foto von uns"
+   onerror="this.style.display='none';document.getElementById('photoHint').style.display='block';"
+  >
+
+  <div id="photoHint"
+   style="display:none;color:#263b3b;padding:50px 15px">
+   <strong>📸 Hier kommt unser gemeinsames Foto hin!</strong>
+   <p style="color:#52615e">
+    Lade dein Foto unter dem Namen
+    <b>bruder-foto.jpg</b> neben die index.html-Datei.
+   </p>
+  </div>
+
+ </div>
+
+ <p class="caption">
+  Auf viele weitere gemeinsame Erinnerungen. ❤️
+ </p>
+
+</section>
+
+</main>
+
+<footer>
+
+ <div class="decoration">🎁 ❄ 🎄 ❄ 🎁</div>
+
+ <h2>Frohe Weihnachten!</h2>
+
+ <p>Für meinen Bruder · Von Jean ❤️</p>
+
+</footer>
+
+</div>
+
+<script>
+
+// SCHNEEFLOCKEN
+
+const snow=document.getElementById("snow");
+
+for(let i=0;i<100;i++){
+ const flake=document.createElement("div");
+ flake.className="snowflake";
+ flake.textContent=["❄","❅","❆","·"][Math.floor(Math.random()*4)];
+
+ flake.style.left=Math.random()*100+"%";
+ flake.style.fontSize=(10+Math.random()*19)+"px";
+ flake.style.animationDuration=(7+Math.random()*15)+"s";
+ flake.style.animationDelay=(-Math.random()*20)+"s";
+
+ snow.appendChild(flake);
+}
+
+// SCHWEBENDE HERZEN
+
+const hearts=document.getElementById("hearts");
+
+for(let i=0;i<14;i++){
+ const heart=document.createElement("div");
+ heart.className="heart";
+ heart.textContent="♥";
+
+ heart.style.left=Math.random()*100+"%";
+ heart.style.fontSize=(12+Math.random()*18)+"px";
+ heart.style.animationDuration=(12+Math.random()*14)+"s";
+ heart.style.animationDelay=(-Math.random()*20)+"s";
+
+ hearts.appendChild(heart);
+}
+
+// FUNKELNDE STERNE
+
+const stars=document.getElementById("stars");
+
+for(let i=0;i<65;i++){
+ const star=document.createElement("div");
+ star.className="star";
+ star.textContent="✦";
+
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.fontSize=(5+Math.random()*12)+"px";
+ star.style.animationDelay=Math.random()*3+"s";
+
+ stars.appendChild(star);
+}
+
+// WEIHNACHTSLICHTER
+
+const lights=document.getElementById("lights");
+
+for(let i=0;i<24;i++){
+ const bulb=document.createElement("div");
+ bulb.className="bulb";
+ bulb.style.animationDelay=Math.random()*2+"s";
+ lights.appendChild(bulb);
+}
+
+</script>
+
+</body>
+</html>
